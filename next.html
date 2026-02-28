@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physical Health Triage</title>
+    <link rel="stylesheet" href="next.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assistant.css">
+
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bottom-nav">
+        <div class="nav-container">
+            <a href="next.html" class="nav-link active">
+                <i class="fas fa-user-md"></i>
+                <span>Physical</span>
+            </a>
+            <a href="mental.html" class="nav-link">
+                <i class="fas fa-brain"></i>
+                <span>Mental</span>
+            </a>
+            <a href="safety.html" class="nav-link">
+                <i class="fas fa-shield-alt"></i>
+                <span>Safety</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress-step active" id="step1">
+                <div class="step-circle">1</div>
+                <span class="step-label">Category</span>
+            </div>
+            <div class="progress-step" id="step2">
+                <div class="step-circle">2</div>
+                <span class="step-label">Symptoms</span>
+            </div>
+            <div class="progress-step" id="step3">
+                <div class="step-circle">3</div>
+                <span class="step-label">Results</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="main-container">
+        <!-- Physical Health Page -->
+        <div id="physical-page" class="page-content active">
+            <div class="page-header">
+                <h2><i class="fas fa-stethoscope"></i> Physical Health Triage</h2>
+                <p>Identify your symptoms for proper medical guidance</p>
+            </div>
+
+            <!-- Start Screen -->
+            <div id="physical-start" class="start-screen">
+                <div class="start-card">
+                    <i class="fas fa-heartbeat start-icon"></i>
+                    <h3>Physical Health Assessment</h3>
+                    <p>Answer a few questions about your symptoms to get personalized medical guidance</p>
+                    <button class="start-btn" onclick="startPhysicalTriage()">
+                        <i class="fas fa-arrow-right"></i> Continue / Start Triage
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 1: Body Section Selection -->
+            <div id="physical-step1" class="step-content hidden">
+                <div class="question-header">
+                    <h3>Which section of the body are your symptoms in?</h3>
+                    <p>Select all that apply</p>
+                </div>
+                <div class="cards-grid">
+                    <div class="category-card" data-category="skin" onclick="selectBodySection('skin')">
+                        <div class="card-icon"><i class="fas fa-hand-paper"></i></div>
+                        <h4>Skin</h4>
+                        <p>Rashes, itching, dryness</p>
+                    </div>
+                    <div class="category-card" data-category="head" onclick="selectBodySection('head')">
+                        <div class="card-icon"><i class="fas fa-head-side"></i></div>
+                        <h4>Head/Neck</h4>
+                        <p>Headaches, dizziness, neck pain</p>
+                    </div>
+                    <div class="category-card" data-category="chest" onclick="selectBodySection('chest')">
+                        <div class="card-icon"><i class="fas fa-heart"></i></div>
+                        <h4>Chest/Heart/Lungs</h4>
+                        <p>Chest pain, breathing issues</p>
+                    </div>
+                    <div class="category-card" data-category="abdomen" onclick="selectBodySection('abdomen')">
+                        <div class="card-icon"><i class="fas fa-stomach"></i></div>
+                        <h4>Abdomen</h4>
+                        <p>Stomach pain, digestion issues</p>
+                    </div>
+                    <div class="category-card" data-category="limbs" onclick="selectBodySection('limbs')">
+                        <div class="card-icon"><i class="fas fa-bone"></i></div>
+                        <h4>Limbs/Joints</h4>
+                        <p>Joint pain, muscle issues</p>
+                    </div>
+                </div>
+                <div class="step-actions">
+                    <button class="primary-btn" onclick="proceedToPhysicalSymptoms()" disabled id="physical-continue-btn">
+                        Continue <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Specific Symptoms -->
+            <div id="physical-step2" class="step-content hidden">
+                <div class="question-header">
+                    <h3>Select your specific symptoms</h3>
+                    <p>Choose all symptoms you're experiencing</p>
+                </div>
+                <div id="physical-symptoms-cards" class="cards-grid">
+                    <!-- Symptoms cards will be dynamically inserted here -->
+                </div>
+                <div class="step-actions">
+                    <button class="secondary-btn" onclick="backToPhysicalStep1()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button class="primary-btn" onclick="showPhysicalResults()">
+                        Get Results <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Dynamic Risk & Resource Panel -->
+    <div id="risk-panel" class="risk-panel hidden">
+        <div class="panel-header">
+            <h3><i class="fas fa-clipboard-check"></i> Assessment Results</h3>
+            <button class="close-panel" onclick="closeRiskPanel()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="panel-content">
+            <div class="risk-level">
+                <span class="risk-label">Risk Level:</span>
+                <span id="risk-indicator" class="risk-indicator"></span>
+            </div>
+            <div class="recommendations">
+                <h4><i class="fas fa-lightbulb"></i> Recommended Actions</h4>
+                <ul id="recommendations-list">
+                    <!-- Recommendations will be dynamically inserted here -->
+                </ul>
+            </div>
+            <div class="resources">
+                <h4><i class="fas fa-link"></i> Helpful Resources</h4>
+                <div id="resources-list">
+                    <!-- Resources will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Modal -->
+    <div id="emergency-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-phone-alt"></i> Emergency Contacts</h3>
+                <button class="close-modal" onclick="closeEmergencyModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="emergency-contact">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <strong>Emergency Services</strong>
+                        <p>Call 911 or your local emergency number</p>
+                    </div>
+                </div>
+                <div class="emergency-contact">
+                    <i class="fas fa-headset"></i>
+                    <div>
+                        <strong>Crisis Helpline</strong>
+                        <p>1-800-273-8255 (24/7)</p>
+                    </div>
+                </div>
+                <div class="emergency-contact">
+                    <i class="fas fa-female"></i>
+                    <div>
+                        <strong>Women's Helpline</strong>
+                        <p>1-800-799-7233 (24/7)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="chatbot"></div>
+    <div id="resultBox" class="result-box"></div>
+    <script src="next.js"></script>
+    <script src="assistant.js"></script>
+    <body data-page="health">
+    <button id="darkToggle" class="dark-toggle">🌙</button>
+
+
+</body>
+</html>

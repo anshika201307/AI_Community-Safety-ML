@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CareTriage | Choose Priority</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assistant.css">
+
+
+</head>
+
+<body class="priority-page">
+
+<div class="top-bar">
+  <div class="hello" id="helloUser"></div>
+  <div class="question">Which is your priority?</div>
+</div>
+
+<div class="card-container">
+
+  <div class="choice-card triage" onclick="selectOption('physical')">
+    <h3>Healthcare Triage</h3>
+    <p>
+      Assess symptoms, urgency levels, and receive
+      guided medical advice quickly.
+    </p>
+    <button class="small-btn">Continue</button>
+  </div>
+
+  <div class="choice-card mental" onclick="selectOption('mental')">
+    <h3>Mental Health Care</h3>
+    <p>
+      A safe space to check in with your emotions,
+      stress, and mental well-being.
+    </p>
+    <button class="small-btn">Continue</button>
+  </div>
+
+  <div class="choice-card women" onclick="selectOption('safety')">
+    <h3>Women's Safety</h3>
+    <p>
+      Emergency assistance, safety resources,
+      and trusted support access.
+    </p>
+    <button class="small-btn">Continue</button>
+  </div>
+
+</div>
+<div id="chatbot">
+<button id="darkToggle" class="dark-toggle">🌙</button>
+
+<script src="script.js"></script>
+<script src="assistant.js"></script>
+
+</body>
+</html>

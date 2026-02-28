@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Triage</title>
+    <link rel="stylesheet" href="mental.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assistant.css">
+
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress-step active" id="step1">
+                <div class="step-circle">1</div>
+                <span class="step-label">Category</span>
+            </div>
+            <div class="progress-step" id="step2">
+                <div class="step-circle">2</div>
+                <span class="step-label">Symptoms</span>
+            </div>
+            <div class="progress-step" id="step3">
+                <div class="step-circle">3</div>
+                <span class="step-label">Results</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="main-container">
+        <!-- Mental Health Page -->
+        <div id="mental-page" class="page-content active">
+            <div class="page-header">
+                <h2><i class="fas fa-brain"></i> Mental Health Check-in</h2>
+                <p>Let's check in on your mental well-being</p>
+            </div>
+
+            <!-- Start Screen -->
+            <div id="mental-start" class="start-screen">
+                <div class="start-card">
+                    <i class="fas fa-brain start-icon"></i>
+                    <h3>Mental Health Assessment</h3>
+                    <p>A confidential check-in to assess your emotional well-being and provide appropriate resources</p>
+                    <button class="start-btn" onclick="startMentalTriage()">
+                        <i class="fas fa-arrow-right"></i> Start Assessment
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 1: Mental Health Categories -->
+            <div id="mental-step1" class="step-content hidden">
+                <div class="question-header">
+                    <h3>Which areas are you concerned about?</h3>
+                    <p>Select all categories that apply to your situation</p>
+                </div>
+                <div class="cards-grid">
+                    <div class="category-card" data-category="mood" onclick="selectMentalCategory('mood')">
+                        <div class="card-icon"><i class="fas fa-smile"></i></div>
+                        <h4>Mood</h4>
+                        <p>Emotional state, feelings</p>
+                    </div>
+                    <div class="category-card" data-category="anxiety" onclick="selectMentalCategory('anxiety')">
+                        <div class="card-icon"><i class="fas fa-cloud"></i></div>
+                        <h4>Anxiety</h4>
+                        <p>Worry, stress, tension</p>
+                    </div>
+                    <div class="category-card" data-category="sleep" onclick="selectMentalCategory('sleep')">
+                        <div class="card-icon"><i class="fas fa-moon"></i></div>
+                        <h4>Sleep Issues</h4>
+                        <p>Insomnia, sleep quality</p>
+                    </div>
+                    <div class="category-card" data-category="cognitive" onclick="selectMentalCategory('cognitive')">
+                        <div class="card-icon"><i class="fas fa-brain"></i></div>
+                        <h4>Cognitive</h4>
+                        <p>Focus, memory, thinking</p>
+                    </div>
+                    <div class="category-card" data-category="social" onclick="selectMentalCategory('social')">
+                        <div class="card-icon"><i class="fas fa-users"></i></div>
+                        <h4>Social</h4>
+                        <p>Relationships, isolation</p>
+                    </div>
+                </div>
+                <div class="step-actions">
+                    <button class="primary-btn" onclick="proceedToMentalSymptoms()" disabled id="mental-continue-btn">
+                        Continue <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Specific Mental Health Symptoms -->
+            <div id="mental-step2" class="step-content hidden">
+                <div class="question-header">
+                    <h3>Select your specific symptoms</h3>
+                    <p>Choose all that you're experiencing</p>
+                </div>
+                <div id="mental-symptoms-cards" class="cards-grid">
+                    <!-- Mental health symptoms cards will be dynamically inserted here -->
+                </div>
+                <div class="step-actions">
+                    <button class="secondary-btn" onclick="backToMentalStep1()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button class="primary-btn" onclick="showMentalResults()">
+                        Get Results <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Emergency Button -->
+            <div class="emergency-section">
+                <button class="emergency-btn" onclick="showEmergencyContacts()">
+                    <i class="fas fa-phone-alt"></i> Emergency Helpline
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Navigation -->
+    <nav class="bottom-nav">
+        <div class="nav-container">
+            <a href="next.html" class="nav-link">
+                <i class="fas fa-user-md"></i>
+                <span>Physical</span>
+            </a>
+            <a href="mental.html" class="nav-link active">
+                <i class="fas fa-brain"></i>
+                <span>Mental</span>
+            </a>
+            <a href="safety.html" class="nav-link">
+                <i class="fas fa-shield-alt"></i>
+                <span>Safety</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Dynamic Risk & Resource Panel -->
+    <div id="risk-panel" class="risk-panel hidden">
+        <div class="panel-header">
+            <h3><i class="fas fa-clipboard-check"></i> Assessment Results</h3>
+            <button class="close-panel" onclick="closeRiskPanel()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="panel-content">
+            <div class="risk-level">
+                <span class="risk-label">Risk Level:</span>
+                <span id="risk-indicator" class="risk-indicator"></span>
+            </div>
+            <div class="recommendations">
+                <h4><i class="fas fa-lightbulb"></i> Recommended Actions</h4>
+                <ul id="recommendations-list">
+                    <!-- Recommendations will be dynamically inserted here -->
+                </ul>
+            </div>
+            <div class="resources">
+                <h4><i class="fas fa-link"></i> Helpful Resources</h4>
+                <div id="resources-list">
+                    <!-- Resources will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Modal -->
+    <div id="emergency-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-phone-alt"></i> Emergency Contacts</h3>
+                <button class="close-modal" onclick="closeEmergencyModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="emergency-contact">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <strong>Emergency Services</strong>
+                        <p>Call 911 or your local emergency number</p>
+                    </div>
+                </div>
+                <div class="emergency-contact">
+                    <i class="fas fa-headset"></i>
+                    <div>
+                        <strong>Crisis Helpline</strong>
+                        <p>1-800-273-8255 (24/7)</p>
+                    </div>
+                </div>
+                <div class="emergency-contact">
+                    <i class="fas fa-female"></i>
+                    <div>
+                        <strong>Women's Helpline</strong>
+                        <p>1-800-799-7233 (24/7)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="chat"></div>
+    <input id="msg" placeholder="Talk to me..." />
+    <button onclick="sendMessage()">Send</button>
+    <div id="chatbot">
+    <script src="assistant.js"></script>
+
+    <body data-page="mental">
+    <button id="darkToggle" class="dark-toggle">🌙</button>
+
+    <script src="mental.js"></script>
+    <script src="assistant.js"></script>
+
+</body>
+</html>
+
+

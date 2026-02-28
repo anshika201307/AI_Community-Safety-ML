@@ -1,0 +1,546 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f6e7ff, #ffe4ec);
+}
+
+/* ---------- BACKGROUND IMAGES ---------- */
+.bg-left, .bg-right {
+  position: fixed;
+  top: 0;
+  width: 300px;
+  height: 100%;
+  opacity: 0.08;
+  background-size: cover;
+  background-position: center;
+  z-index: -2; /* Changed from -1 to -2 */
+}
+
+.bg-left {
+  left: 0;
+  background-image: url("https://images.unsplash.com/photo-1559757148-5c350d0d3c56");
+}
+
+.bg-right {
+  right: 0;
+  background-image: url("https://images.unsplash.com/photo-1550831107-1553da8c8464");
+}
+
+/* ---------- COMMON ---------- */
+.center-container {
+  text-align: center;
+  padding-top: 60px;
+}
+
+.main-title {
+  font-size: 36px;
+  color: #6b2fbf;
+}
+
+.subtitle {
+  margin: 10px 0 30px;
+  color: #7a5ca8;
+}
+
+/* ---------- LOGIN CARD ---------- */
+.card {
+  background: white;
+  width: 360px;
+  margin: auto;
+  padding: 32px;
+  border-radius: 22px;
+  box-shadow: 0 25px 50px rgba(160, 120, 200, 0.3);
+}
+
+.login-sub {
+  font-size: 14px;
+  color: #8a6fb8;
+  margin-bottom: 15px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid #d7c1ff;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 25px;
+  border: none;
+  background: linear-gradient(135deg, #b983ff, #ff9a9e);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.login-links {
+  font-size: 13px;
+  color: #9a7fc4;
+  margin-top: 8px;
+}
+
+/* ---------- PRIORITY PAGE ---------- */
+.top-bar {
+  padding: 30px 40px;
+}
+
+.hello {
+  font-size: 22px;
+  font-weight: 600;
+  color: #7a3db8;
+}
+
+.question {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #6b2fbf;
+  margin-top: 12px;
+}
+
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 70px;
+}
+
+/* ---------- CHOICE CARDS ---------- */
+.choice-card {
+  width: 330px;
+  padding: 36px 30px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #f6ecff, #fff3f8);
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.choice-card:hover {
+  transform: translateY(-10px);
+}
+
+.choice-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  border-radius: 24px 24px 0 0;
+}
+
+.triage::before {
+  background: linear-gradient(90deg, #a18cd1, #fbc2eb);
+}
+
+.mental::before {
+  background: linear-gradient(90deg, #f093fb, #f5576c);
+}
+
+.women::before {
+  background: linear-gradient(90deg, #c471f5, #fa71cd);
+}
+
+.choice-card h3 {
+  font-size: 21px;
+  color: #6b2fbf;
+  margin-bottom: 12px;
+}
+
+.choice-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6f5a8a;
+}
+
+.small-btn {
+  margin-top: 18px;
+  padding: 10px;
+  border-radius: 22px;
+  border: none;
+  background: linear-gradient(135deg, #b983ff, #ff9a9e);
+  color: white;
+}
+
+/* ---------- OPTIONS PAGE ---------- */
+.center-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 20px;
+}
+
+.category-nav {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 15px 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+body.priority-page,
+body.options-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 245, 250, 0.93),
+      rgba(245, 238, 255, 0.93)
+    ),
+    url("priority-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* =========================
+   TOP BAR
+========================= */
+.top-bar {
+  padding: 30px;
+  text-align: center;
+}
+
+.hello {
+  font-size: 18px;
+  color: #7a5fa6;
+  margin-bottom: 8px;
+}
+
+.question {
+  font-size: 28px;
+  font-weight: 600;
+  color: #3d2c5a;
+}
+
+/* =========================
+   CARD CONTAINER
+========================= */
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 60px;
+  padding: 0 40px;
+}
+
+/* =========================
+   CHOICE CARDS
+========================= */
+.choice-card {
+  width: 300px;
+  padding: 35px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.choice-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+}
+
+.choice-card h3 {
+  color: #4a3578;
+  margin-bottom: 12px;
+}
+
+.choice-card p {
+  color: #555;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+/* =========================
+   CONTINUE BUTTON
+========================= */
+.small-btn {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #c9a7ff, #f7a8d8);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.small-btn:hover {
+  opacity: 0.9;
+}
+
+/* =========================
+   OPTIONS PAGE
+========================= */
+.center-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.options-box {
+  width: 420px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 20px;
+  padding: 30px;
+  margin-top: 25px;
+  box-shadow: 0 14px 35px rgba(0,0,0,0.1);
+}
+
+/* example option styling */
+.options-box div {
+  padding: 15px 18px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.options-box div:hover {
+  background: rgba(200, 180, 255, 0.2);
+}
+
+/* Enhanced option card styles */
+.option {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  margin-bottom: 16px;
+  border-radius: 15px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  justify-content: space-between;
+}
+
+.option:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  border-color: #b983ff;
+  background: linear-gradient(135deg, #f6ecff, #fff0f6);
+}
+
+.option.selected {
+  border-color: #b983ff;
+  background: linear-gradient(135deg, #f6ecff, #fff0f6);
+  box-shadow: 0 8px 25px rgba(185, 131, 255, 0.2);
+}
+
+.option-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #b983ff, #ff9a9e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20px;
+  flex-shrink: 0;
+}
+
+.option-icon i {
+  font-size: 20px;
+  color: white;
+}
+
+.option-content {
+  flex: 1;
+  margin-right: 15px;
+}
+
+.option-content h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #4a3578;
+  margin-bottom: 6px;
+}
+
+.option-content p {
+  font-size: 14px;
+  color: #6f5a8a;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.option-continue-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #b983ff, #ff9a9e);
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.option-continue-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(185, 131, 255, 0.3);
+  opacity: 0.9;
+}
+
+/* Main continue button below options */
+.main-continue-btn {
+  padding: 12px 40px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #b983ff, #ff9a9e);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 30px;
+  box-shadow: 0 8px 25px rgba(185, 131, 255, 0.3);
+}
+
+.main-continue-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(185, 131, 255, 0.4);
+  opacity: 0.9;
+}
+
+.main-continue-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- AUTH PAGES (LOGIN / SIGNUP) ---------- */
+.auth-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fbe7ff, #f7eaff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.main-title {
+  color: #6a3dc1;
+  font-size: 36px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #7a6fa6;
+  margin-bottom: 30px;
+  font-size: 15px;
+}
+
+.auth-card {
+  background: white;
+  width: 360px;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+.auth-card h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 14px;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.auth-card input:focus {
+  border-color: #b983ff;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  background: linear-gradient(90deg, #b983ff, #ff8fb1);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.primary-btn:hover {
+  opacity: 0.9;
+}
+
+.switch-text {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #666;
+}
+
+.switch-text a {
+  color: #7b4fe0;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+
+/* Center signup / login pages properly */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Header stays centered */
+.page-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* Auth card (signup/login box) */
+.auth-card {
+  width: 380px;
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+/* Page heading styling */
+.page-header h1 {
+  color: #7b4fe9;          /* soft purple */
+  font-weight: 700;
+}
+
+.page-header p {
+  color: #8b7bb8;          /* lighter muted purple */
+}

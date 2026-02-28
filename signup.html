@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CareTriage | Sign Up</title>
+   <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <!-- Page Heading -->
+  <div class="page-header">
+    <h1>Join CareTriage</h1>
+    <p>Create your account to get personalized support</p>
+  </div>
+
+  <!-- Signup Card -->
+  <div class="auth-card">
+    <h2>Sign Up</h2>
+
+    <form onsubmit="goToPriority(); return false;">
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <input type="password" placeholder="Password" required>
+      <input type="password" placeholder="Confirm Password" required>
+
+      <button type="submit" class="primary-btn">
+        Create Account
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Already have an account?
+
+      <a href="login.html">Sign in</a>
+    </p>
+  </div>
+
+  <!-- Redirect Script -->
+  <script>
+    function goToPriority() {
+      // later you can add validation or backend logic
+      window.location.href = "priority.html";
+    }
+  </script>
+
+</body>
+</html>

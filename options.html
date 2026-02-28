@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CareTriage | Care Options</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assistant.css">
+
+
+</head>
+
+<body class="options-page">
+
+<div class="center-container">
+  <!-- Category Navigation -->
+  <div class="category-nav">
+    <button class="category-btn active" onclick="loadOptions('physical')">
+      <i class="fas fa-user-md"></i>
+      <span>Physical Health</span>
+    </button>
+    <button class="category-btn" onclick="loadOptions('mental')">
+      <i class="fas fa-brain"></i>
+      <span>Mental Health</span>
+    </button>
+    <button class="category-btn" onclick="loadOptions('safety')">
+      <i class="fas fa-shield-alt"></i>
+      <span>Women's Safety</span>
+    </button>
+  </div>
+
+  <h1 class="question" id="optionTitle"></h1>
+  <div class="options-box" id="optionsBox"></div>
+  
+  <!-- Single Continue Button -->
+  <button class="main-continue-btn" onclick="continueToTriage()">Continue</button>
+</div>
+<button id="darkToggle" class="dark-toggle">🌙</button>
+
+
+<script src="script.js"></script>
+<script src="assistant.js"></script>
+
+</body>
+</html>
